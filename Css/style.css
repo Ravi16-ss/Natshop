@@ -1,0 +1,341 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    
+}
+body{
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: #f5f5f5;
+}
+.Home{
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+.Search{
+    width: 100%;
+    display: flex;
+    justify-content:space-between;
+    align-items: center;
+    padding: 40px;
+}
+.title{
+    font-size: 30px;
+}
+
+.title h4{
+    color: #202522;
+}
+
+.title i{
+    margin-right: 8px;
+}
+
+.address{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: min(390px, 52%);
+    color: #58645d;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.address-controls{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.address-controls select{
+    min-width: 0;
+    flex: 1;
+    height: 40px;
+    border: 1px solid #d5e4d9;
+    border-radius: 10px;
+    background: #fff;
+    color: #202522;
+    padding: 0 10px;
+    font: inherit;
+    font-size: 12px;
+}
+
+.address-controls select:focus{
+    border-color: #0b9e4a;
+    outline: none;
+}
+
+.address-controls button,
+.address-dialog-actions button{
+    min-height: 40px;
+    border: 0;
+    border-radius: 10px;
+    padding: 0 14px;
+    background: #087346;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.address-controls button:hover,
+.address-dialog-actions .save-address:hover{
+    background: #075b38;
+}
+
+.address-dialog{
+    width: min(100% - 32px, 440px);
+    margin: auto;
+    border: 0;
+    border-radius: 18px;
+    padding: 28px;
+    color: #202522;
+    box-shadow: 0 18px 60px rgb(0 0 0 / 22%);
+    font-family: inherit;
+}
+
+.address-dialog::backdrop{
+    background: rgb(20 35 27 / 45%);
+}
+
+.address-dialog h2{
+    margin-bottom: 18px;
+    color: #075b38;
+    font-size: 21px;
+}
+
+.address-dialog label{
+    display: block;
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.address-dialog textarea{
+    width: 100%;
+    resize: vertical;
+    border: 1px solid #d5e4d9;
+    border-radius: 10px;
+    padding: 12px;
+    font: inherit;
+    font-size: 13px;
+}
+
+.address-dialog textarea:focus{
+    border-color: #0b9e4a;
+    outline: none;
+}
+
+#address-status{
+    min-height: 20px;
+    margin-top: 6px;
+    color: #b12f2f;
+    font-size: 12px;
+}
+
+.address-dialog-actions{
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.address-dialog-actions .cancel-address{
+    background: #edf2ee;
+    color: #34443a;
+}
+
+.address-dialog-actions .cancel-address:hover{
+    background: #dfe9e1;
+}
+
+
+.search-bar input{
+    width: 400px;
+    height: 40px;
+    border: 1px solid #06eb69;
+    outline: none;
+    padding: 0 10px;
+    border-radius: 10px;
+}
+
+.search-bar input:hover{
+    border: 1px solid #0b9e4a;
+}
+.search-bar input:focus{
+    border: 1px solid #0b9e4a;
+}
+.search-bar input::placeholder{
+    color: #06eb69;
+    font-weight: 500;
+}
+.search-bar input:focus::placeholder{
+    color: #0b9e4a;
+}
+.search-bar button{
+    width: 100px;
+    height: 40px;
+    border: none;
+    outline: none;
+    background: #06eb69;
+    color: #fff;
+    font-weight: 600;
+    font-size: 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.search-bar button:hover{
+    background: #0b9e4a;
+}
+
+.navbar{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    padding: 20px 40px;
+    background: #06eb69;
+}
+.navbar a{
+    text-decoration: none;
+    color: #000;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+.navbar a:hover{
+    color: #fff;
+}
+.navbar a.active{
+    color: #fff;
+}
+.home{
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 40px 32px;
+}
+.home-in{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    width: 100%;
+    max-width: 1200px;
+    min-height: 360px;
+    margin: 0 auto;
+    padding: 24px 30px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: linear-gradient(110deg, #e1f0e8 0%, #f5f0e2 100%);
+}
+.home-in .left{
+    flex: 0 1 43%;
+    padding-left: 4px;
+}
+.home-in .eyebrow{
+    margin-bottom: 12px;
+    color: #126344;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.home-in h1{
+    color: #202522;
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 600;
+    line-height: 1.15;
+}
+.home-in .description{
+    max-width: 390px;
+    margin-top: 14px;
+    color: #68716c;
+    font-size: 12px;
+    line-height: 1.7;
+}
+.home-in .left .shop-now{
+    display: inline-block;
+    margin-top: 20px;
+    padding: 11px 20px;
+    border: 0;
+    border-radius: 24px;
+    background: #087346;
+    color: #fff;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-decoration: none;
+}
+.home-in .left .shop-now:hover{
+    background: #075b38;
+}
+.home-in .left .shop-now span{
+    margin-left: 8px;
+}
+.home-in .right{
+    display: flex;
+    flex: 1 1 57%;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    height: 300px;
+}
+.home-in .right img{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+
+}
+.right img{
+    border-radius: 1rem;
+}
+@media (max-width: 700px){
+    .Search{
+        flex-wrap: wrap;
+        gap: 16px;
+        padding: 24px 20px;
+    }
+    .address{
+        width: 100%;
+    }
+    .home{
+        padding: 16px 20px 24px;
+    }
+    .home-in{
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 28px 24px 16px;
+    }
+    .home-in .left{
+        flex-basis: auto;
+    }
+    .home-in .right{
+        flex-basis: auto;
+        height: 190px;
+    }
+}
+@media (max-width: 420px){
+    .home{
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+    .home-in{
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+    .home-in h1{
+        font-size: 30px;
+    }
+}
+
+

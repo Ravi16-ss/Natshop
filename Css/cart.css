@@ -1,0 +1,372 @@
+*{
+    box-sizing: border-box;
+}
+
+body{
+    min-height: 100vh;
+    margin: 0;
+    background: linear-gradient(110deg, #e1f0e8 0%, #f5f0e2 100%);
+    color: #202522;
+    font-family: 'Poppins', sans-serif;
+}
+
+.cart-page{
+    width: min(100% - 2rem, 1000px);
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+.cart-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.cart-header h1{
+    color: #075b38;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.back-to-shop{
+    color: #075b38;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.cart-content{
+    padding: 1.5rem;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 8%);
+}
+
+.cart-items{
+    display: grid;
+    gap: 1rem;
+}
+
+.cart-item{
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e4eee8;
+}
+
+.cart-item img{
+    width: 100%;
+    height: 150px;
+    border-radius: 0.75rem;
+    object-fit: cover;
+}
+
+.cart-item-details h2{
+    margin: 0;
+    color: #075b38;
+    font-size: 1.2rem;
+}
+
+.cart-item-details p{
+    margin: 0.4rem 0;
+}
+
+.cart-item-details label{
+    display: block;
+    margin-top: 0.6rem;
+    font-weight: 600;
+}
+
+.cart-quantity{
+    min-width: 140px;
+    margin-top: 0.25rem;
+    padding: 0.5rem;
+    border: 1px solid #c6dfd0;
+    border-radius: 0.5rem;
+    background: #fff;
+    font: inherit;
+}
+
+.cart-item-total{
+    font-weight: 600;
+}
+
+.remove-from-cart{
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #a52a2a;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+}
+
+.empty-cart-message{
+    padding: 1rem 0;
+    color: #58645d;
+}
+
+.cart-summary{
+    max-width: 360px;
+    margin: 1.5rem 0 0 auto;
+}
+
+#cart-total{
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.buy-now{
+    width: 100%;
+    padding: 0.75rem;
+    border: 0;
+    border-radius: 0.75rem;
+    background: #087346;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+}
+
+.buy-now:hover:not(:disabled){
+    background: #075b38;
+}
+
+.buy-now:disabled{
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.order-message{
+    color: #075b38;
+    font-weight: 600;
+}
+
+.order-confirmation{
+    margin-top: 1.5rem;
+    border: 1px solid #c6dfd0;
+    border-left: 5px solid #087346;
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    background: #f1f8f3;
+    overflow-wrap: anywhere;
+}
+
+.order-confirmation h2{
+    margin: 0 0 0.5rem;
+    color: #075b38;
+    font-size: 1.25rem;
+}
+
+.order-confirmation h3{
+    margin: 1rem 0 0.4rem;
+    color: #075b38;
+    font-size: 1rem;
+}
+
+.order-confirmation p{
+    margin: 0.35rem 0;
+    color: #58645d;
+}
+
+.order-confirmation .confirmation-order-id,
+.order-confirmation .confirmation-total{
+    color: #075b38;
+    font-weight: 700;
+}
+
+.confirmation-items{
+    display: grid;
+    gap: 0.35rem;
+    padding-left: 1.25rem;
+    color: #58645d;
+}
+
+.order-tracking{
+    margin-top: 1.5rem;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    background: #fff;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 8%);
+}
+
+.order-tracking h2{
+    margin-bottom: 0.35rem;
+    color: #075b38;
+    font-size: 1.35rem;
+}
+
+.order-tracking > p{
+    color: #58645d;
+    font-size: 0.9rem;
+}
+
+.track-order-form{
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.track-order-form input{
+    min-width: 0;
+    flex: 1;
+    border: 1px solid #c6dfd0;
+    border-radius: 0.65rem;
+    padding: 0.7rem 0.85rem;
+    font: inherit;
+}
+
+.track-order-form input:focus{
+    border-color: #0b9e4a;
+    outline: none;
+}
+
+.track-order-form button{
+    border: 0;
+    border-radius: 0.65rem;
+    padding: 0.7rem 1rem;
+    background: #087346;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+}
+
+.track-order-form button:hover{
+    background: #075b38;
+}
+
+.tracking-result{
+    margin-top: 1rem;
+}
+
+.tracking-card{
+    border-left: 4px solid #087346;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    background: #f1f8f3;
+    overflow-wrap: anywhere;
+}
+
+.tracking-card h3{
+    margin: 0 0 0.5rem;
+    color: #075b38;
+}
+
+.tracking-card p{
+    margin: 0.3rem 0;
+    color: #58645d;
+    font-size: 0.9rem;
+}
+
+.tracking-card .tracking-status{
+    color: #087346;
+    font-weight: 700;
+}
+
+.tracking-steps{
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    list-style: none;
+    margin: 1.25rem 0;
+    padding: 0;
+}
+
+.tracking-step{
+    position: relative;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    color: #8b938f;
+    text-align: center;
+}
+
+.tracking-step:not(:last-child)::after{
+    position: absolute;
+    z-index: 0;
+    top: 10px;
+    left: calc(50% + 11px);
+    width: calc(100% - 22px);
+    height: 3px;
+    background: #dfe5df;
+    content: "";
+}
+
+.tracking-step.is-complete:not(:last-child)::after{
+    background: #087346;
+}
+
+.tracking-step-marker{
+    z-index: 1;
+    width: 22px;
+    height: 22px;
+    border: 3px solid #dfe5df;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.tracking-step.is-complete .tracking-step-marker{
+    border-color: #087346;
+    background: #087346;
+}
+
+.tracking-step.is-current .tracking-step-marker{
+    border-color: #087346;
+    box-shadow: 0 0 0 4px rgb(8 115 70 / 14%);
+}
+
+.tracking-step.is-complete,
+.tracking-step.is-current{
+    color: #075b38;
+    font-weight: 600;
+}
+
+.tracking-step-label{
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
+.visually-hidden{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+@media (max-width: 560px){
+    .cart-header{
+        align-items: flex-start;
+        flex-direction: column-reverse;
+    }
+
+    .cart-content{
+        padding: 1rem;
+    }
+
+    .cart-item{
+        grid-template-columns: 90px 1fr;
+        gap: 0.75rem;
+    }
+
+    .cart-item img{
+        height: 100px;
+    }
+
+    .track-order-form{
+        flex-direction: column;
+    }
+
+    .tracking-steps{
+        gap: 0.35rem;
+    }
+
+    .tracking-step-label{
+        font-size: 0.68rem;
+    }
+}

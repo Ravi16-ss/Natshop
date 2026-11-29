@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natshop</title>
+    <link rel="stylesheet" href="../Css/style.css">
+    <script src="https://kit.fontawesome.com/afa7107574.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="Home">
+            <div class="Search">
+                <div class="title">
+                    <h4><i class="fa-brands fa-pagelines" style="color: rgb(40, 235, 38);"></i>NatShop</h4>
+                </div>
+                <div class="address">
+                    <label for="delivery-address-select">Deliver to</label>
+                    <div class="address-controls">
+                        <select id="delivery-address-select" aria-label="Select delivery address"></select>
+                        <button type="button" id="add-address-button">Add address</button>
+                    </div>
+                </div>
+               
+            </div>
+            <div class="navbar">
+                <a href="index.html" class="active">Home</a>
+                <a href="about.html">About</a>
+                <a href="Contactus.html">ContactUs</a>
+                <a href="login.html">LoginIn</a>
+                <a href="Register.html">Signup</a>
+            </div>
+            <div class="home">
+                <div class="home-in">
+                    <div class="left">
+                        <p class="eyebrow">100% Organic and Fresh Food</p>
+                        <h1>Fresh Healthy<br>Grocery Food</h1>
+                        <p class="description">Discover fresh, wholesome groceries for your everyday meals.</p>
+                        <a class="shop-now" href="shopnow.html">Shop Now <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                    <div class="right">
+                        <img src="../Image/849380.jpg" alt="Fresh groceries">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <dialog id="address-dialog" class="address-dialog">
+            <form id="address-form">
+                <h2>Add a delivery address</h2>
+                <label for="new-address">Address</label>
+                <textarea id="new-address" name="address" rows="4" placeholder="Enter your delivery address" required></textarea>
+                <p id="address-status" role="status" aria-live="polite"></p>
+                <div class="address-dialog-actions">
+                    <button type="button" id="cancel-address-button" class="cancel-address">Cancel</button>
+                    <button type="submit" class="save-address">Save address</button>
+                </div>
+            </form>
+        </dialog>
+        <script src="../Javascript/address-storage.js" defer></script>
+</body>
+</html>

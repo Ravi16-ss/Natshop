@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopnow</title>
+    <link rel="stylesheet" href="../Css/shopnow.css">
+    <script src="https://kit.fontawesome.com/afa7107574.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../Javascript/cart-storage.js" defer></script>
+    <script type="text/javascript" src="../Javascript/shop.js" defer></script>
+</head>
+<body>
+    <div class="shop">
+        <div class="search">
+            <div class="bar">
+                <input type="text" placeholder="Search Items" id="search">
+            </div>
+            <a class="home-link" href="index.html">Home</a>
+            <div class="cart">
+                <a id="cart-link" href="cart.html">
+                    Cart (<span id="cart-count">0</span>)
+                </a>
+            </div>
+        </div>
+
+        <div class="choose">
+            <div class="btn">
+                <button type="button" class="active" data-category="All">All</button>
+                <button type="button" data-category="Vegetables">Vegetables</button>
+                <button type="button" data-category="Fruits">Fruits</button>
+                <button type="button" data-category="Greens">Greens</button>
+                <button type="button" data-category="Nuts">Nuts</button>
+                <button type="button" data-category="Grains">Grains</button>
+            </div>
+            <div class="grid-container">
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

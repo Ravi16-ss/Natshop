@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | NatShop</title>
+    <link rel="stylesheet" href="../Css/Contactus.css">
+    <script src="https://kit.fontawesome.com/afa7107574.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../Javascript/contact.js?v=2" defer></script>
+</head>
+<body>
+    <div class="contact-page">
+        <header class="site-header">
+            <div class="site-header-main">
+                <a class="brand" href="index.html"><i class="fa-brands fa-pagelines" aria-hidden="true"></i>NatShop</a>
+            </div>
+            <nav class="navbar" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="shopnow.html">Shop Now</a>
+                <a class="active" href="Contactus.html" aria-current="page">Contact Us</a>
+            </nav>
+        </header>
+
+        <main class="contact-main">
+            <section class="contact-hero">
+                <p class="eyebrow">Get in Touch with Us 🌿</p>
+                <h1>We'd love to hear from you!</h1>
+                <p>Have questions about our natural products, orders, or delivery? We're here to help. At <strong>NatShop</strong>, your satisfaction is our priority. Feel free to contact us anytime.</p>
+            </section>
+
+            <div class="contact-layout">
+                <aside class="contact-details" aria-label="Contact information">
+                    <h2>Contact Information</h2>
+
+                    <div class="detail-card">
+                        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                        <div>
+                            <h3>Our Location</h3>
+                            <p>Chennai, Tamil Nadu, India</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                        <div>
+                            <h3>Phone Number</h3>
+                            <p>+91 8015323443</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                        <div>
+                            <h3>Email Address</h3>
+                            <a href="ssr63261@gmail.com">ssr63261@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                        <div>
+                            <h3>Working Hours</h3>
+                            <p>Monday – Saturday<br>9:00 AM – 6:00 PM</p>
+                        </div>
+                    </div>
+                </aside>
+
+                <section class="message-card" aria-labelledby="message-heading">
+                    <h2 id="message-heading">Send Us a Message</h2>
+                    <p class="form-intro">Have a question or suggestion? Fill out the form below, and we'll get back to you as soon as possible.</p>
+
+                    <form id="contact-form" novalidate>
+                        <div class="form-row">
+                            <div class="field">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                            </div>
+                            <div class="field">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="field">
+                                <label for="phone">Phone Number <span>(optional)</span></label>
+                                <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+                            </div>
+                            <div class="field">
+                                <label for="subject">Subject</label>
+                                <input type="text" id="subject" name="subject" placeholder="What can we help with?" required>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" name="message" rows="6" placeholder="Write your message here..." required></textarea>
+                        </div>
+
+                        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+                        <button type="submit" id="submit-button">Send Message <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                    </form>
+                </section>
+            </div>
+
+            <p class="thank-you">Thank you for choosing NatShop! <span>Natural Choices, Healthier Living. 🌱</span></p>
+        </main>
+    </div>
+</body>
+</html>

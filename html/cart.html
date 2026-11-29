@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - NatShop</title>
+    <link rel="stylesheet" href="../Css/cart.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../Javascript/cart-storage.js" defer></script>
+    <script src="../Javascript/address-storage.js" defer></script>
+    <script src="../Javascript/cart-page.js" defer></script>
+</head>
+<body>
+    <main class="cart-page">
+        <header class="cart-header">
+            <a class="back-to-shop" href="shopnow.html">← Continue Shopping</a>
+            <h1>Your Cart (<span id="cart-count">0</span>)</h1>
+        </header>
+
+        <section class="cart-content" aria-label="Cart products">
+            <div id="cart-items" class="cart-items"></div>
+            <p id="empty-cart-message" class="empty-cart-message" hidden>Your cart is empty.</p>
+            <div class="cart-summary">
+                <p id="cart-total">Total: ₹0</p>
+                <button type="button" id="buy-now" class="buy-now">Buy Now</button>
+                <p id="order-message" class="order-message" role="status" aria-live="polite"></p>
+            </div>
+            <section id="order-confirmation" class="order-confirmation" aria-live="polite" hidden></section>
+        </section>
+
+        <section class="order-tracking" aria-labelledby="tracking-heading">
+            <h2 id="tracking-heading">Track Your Order</h2>
+            <p>Enter the order ID from your order confirmation to check its status.</p>
+            <form id="track-order-form" class="track-order-form">
+                <label class="visually-hidden" for="track-order-id">Order ID</label>
+                <input id="track-order-id" name="orderId" type="text" placeholder="Enter your order ID" required>
+                <button type="submit">Track Order</button>
+            </form>
+            <div id="tracking-result" class="tracking-result" aria-live="polite"></div>
+        </section>
+    </main>
+</body>
+</html>
