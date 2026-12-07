@@ -13,7 +13,7 @@ into Vercel and use these project settings:
 
 The build copies only the website files into `dist`, excluding the local server
 and data files. The root `index.html` and `vercel.json` rewrite direct the site
-root to `html/Home.html`.
+root to the Signup page at `html/index.html`.
 
 The site uses browser storage for accounts, cart, addresses, and orders. That
 data stays in the visitor's browser and does not sync across devices. The
