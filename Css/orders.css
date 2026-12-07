@@ -1,0 +1,197 @@
+*{
+    box-sizing: border-box;
+}
+
+body{
+    min-height: 100vh;
+    margin: 0;
+    background: linear-gradient(110deg, #e1f0e8 0%, #f5f0e2 100%);
+    color: #202522;
+    font-family: "Poppins", sans-serif;
+}
+
+.orders-page{
+    width: min(100% - 2rem, 1000px);
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+.orders-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.orders-header h1{
+    color: #075b38;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.orders-back-link{
+    color: #075b38;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.orders-message{
+    margin-bottom: 1rem;
+    color: #58645d;
+}
+
+.orders-list{
+    display: grid;
+    gap: 1rem;
+}
+
+.order-card{
+    border-radius: 1rem;
+    padding: 1.5rem;
+    background: #fff;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 8%);
+    overflow-wrap: anywhere;
+}
+
+.order-card-heading{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+}
+
+.order-card-heading h2{
+    color: #075b38;
+    font-size: 1.2rem;
+}
+
+.order-card p{
+    margin: 0.5rem 0;
+    color: #58645d;
+}
+
+.order-items{
+    display: grid;
+    gap: 0.35rem;
+    margin: 1rem 0;
+    padding-left: 1.25rem;
+    color: #58645d;
+}
+
+.order-card .order-total{
+    color: #075b38;
+    font-weight: 700;
+}
+
+.track-order-button{
+    margin-top: 0.75rem;
+    border: 0;
+    border-radius: 0.65rem;
+    padding: 0.7rem 1rem;
+    background: #087346;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+}
+
+.track-order-button:hover{
+    background: #075b38;
+}
+
+.order-tracking-details{
+    margin-top: 1rem;
+    border-left: 4px solid #087346;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    background: #f1f8f3;
+}
+
+.order-tracking-details .tracking-status{
+    color: #087346;
+    font-weight: 700;
+}
+
+.tracking-steps{
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+}
+
+.tracking-step{
+    position: relative;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    color: #8b938f;
+    text-align: center;
+}
+
+.tracking-step:not(:last-child)::after{
+    position: absolute;
+    z-index: 0;
+    top: 10px;
+    left: calc(50% + 11px);
+    width: calc(100% - 22px);
+    height: 3px;
+    background: #dfe5df;
+    content: "";
+}
+
+.tracking-step.is-complete:not(:last-child)::after{
+    background: #087346;
+}
+
+.tracking-step-marker{
+    z-index: 1;
+    width: 22px;
+    height: 22px;
+    border: 3px solid #dfe5df;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.tracking-step.is-complete .tracking-step-marker{
+    border-color: #087346;
+    background: #087346;
+}
+
+.tracking-step.is-current .tracking-step-marker{
+    border-color: #087346;
+    box-shadow: 0 0 0 4px rgb(8 115 70 / 14%);
+}
+
+.tracking-step.is-complete,
+.tracking-step.is-current{
+    color: #075b38;
+    font-weight: 600;
+}
+
+.tracking-step-label{
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
+@media (max-width: 560px){
+    .orders-header{
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .order-card{
+        padding: 1rem;
+    }
+
+    .tracking-steps{
+        gap: 0.35rem;
+    }
+
+    .tracking-step-label{
+        font-size: 0.68rem;
+    }
+}

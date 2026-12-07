@@ -18,24 +18,28 @@ html{
 }
 body{
     min-height: 100vh;
+    min-height: 100svh;
     background-image: url(../Image/pexels-mart-production-7890121.jpg);
     background-size: cover;
-    background-position: right;
-    overflow: hidden;
+    background-position: center;
+    overflow-x: hidden;
+    overflow-y: auto;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 16px;
 }
 .signup{
-    box-sizing: border-box; 
+    box-sizing: border-box;
     background: rgba(255, 255, 255, 0.1);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.2);
-    height: 600px;
-    width: 500px;
-    padding: 10px;
-    border-radius: 20px ;
+    min-height: 600px;
+    width: min(500px, 100%);
+    height: auto;
+    padding: clamp(22px, 5vw, 36px);
+    border-radius: 20px;
     box-shadow: 0px 0px 0px gray,
                 0px 0px 5px gray,
                 0px 0px 10px gray;
@@ -47,17 +51,20 @@ body{
 
 }
 h1{
-    font-size: 3rem;
+    font-size: clamp(2rem, 8vw, 3rem);
     font-weight: 900;
     text-transform: uppercase;
 }
 #error-message{
     color: red;
 }
+#success-message{
+    color: #075b38;
+}
 form{
-    /* width: min(400px, 100%); */
+    width: min(400px, 100%);
     margin-top: 20px;
-    margin-bottom: 50px;
+    margin-bottom: clamp(24px, 6vh, 50px);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -147,4 +154,36 @@ form div.incorrect label{
 }
 form div.incorrect input{
     border-color: #f06272;
+}
+
+@media (max-width: 600px){
+    body{
+        padding: 12px;
+    }
+
+    .signup{
+        min-height: 0;
+        padding: 28px clamp(18px, 6vw, 32px);
+        border-radius: 16px;
+    }
+
+    form{
+        margin-bottom: 24px;
+    }
+
+    form label,
+    form input{
+        height: 46px;
+    }
+}
+
+@media (max-height: 700px){
+    body{
+        align-items: flex-start;
+    }
+
+    .signup{
+        min-height: 0;
+        margin: 12px auto;
+    }
 }

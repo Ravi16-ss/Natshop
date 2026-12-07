@@ -487,7 +487,9 @@ function renderProducts() {
 }
 
 function updateCartCount() {
-    cartCount.textContent = cartStorage.getItems().length;
+    cartCount.textContent = cartStorage.getItems().reduce(function (count, item) {
+        return count + item.quantity;
+    }, 0);
 }
 
 searchInput.addEventListener("input", renderProducts);

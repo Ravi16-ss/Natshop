@@ -16,14 +16,6 @@ const orderStatuses = [
     { id: "delivered", label: "Delivered" }
 ];
 
-const weightOptions = [
-    { grams: 250, label: "250 g" },
-    { grams: 500, label: "500 g" },
-    { grams: 1000, label: "1 kg" },
-    { grams: 2000, label: "2 kg" },
-    { grams: 5000, label: "5 kg" }
-];
-
 function formatPrice(amount) {
     return `₹${new Intl.NumberFormat("en-IN", {
         maximumFractionDigits: 2
@@ -119,7 +111,9 @@ function renderOrderConfirmation(order) {
     itemList.className = "confirmation-items";
     order.items.forEach(function (product) {
         const item = document.createElement("li");
-        const quantity = formatWeight(product.quantityGrams);
+        const quantity = product.quantity
+            ? `${formatWeight(product.unitWeightGrams)} × ${product.quantity}`
+            : formatWeight(product.quantityGrams);
         const subtotal = product.price * product.quantityGrams / 1000;
         item.textContent = `${product.name} — ${quantity} — ${formatPrice(subtotal)}`;
         itemList.appendChild(item);
@@ -135,7 +129,12 @@ function renderOrderConfirmation(order) {
     const placed = document.createElement("p");
     placed.textContent = `Placed: ${new Date(order.createdAt).toLocaleString()}`;
 
-    orderConfirmation.append(heading, orderId, itemHeading, itemList, total, address, placed);
+    const viewOrders = document.createElement("a");
+    viewOrders.className = "view-orders-link";
+    viewOrders.href = "orders.html";
+    viewOrders.textContent = "View all orders";
+
+    orderConfirmation.append(heading, orderId, itemHeading, itemList, total, address, placed, viewOrders);
     orderConfirmation.hidden = false;
 }
 
@@ -144,14 +143,16 @@ function renderCart() {
     cartItems.replaceChildren();
     emptyCartMessage.hidden = items.length > 0;
     buyButton.disabled = items.length === 0;
-    cartCount.textContent = items.length;
+    cartCount.textContent = items.reduce(function (count, product) {
+        return count + product.quantity;
+    }, 0);
 
     let total = 0;
 
     items.forEach(function (product) {
         const item = document.createElement("article");
         item.className = "cart-item";
-        item.dataset.productId = product.id;
+        item.dataset.cartItemId = product.cartItemId;
 
         const image = document.createElement("img");
         image.src = product.image;
@@ -166,36 +167,33 @@ function renderCart() {
         const unitPrice = document.createElement("p");
         unitPrice.textContent = `${formatPrice(product.price)} / kg`;
 
-        const quantityLabel = document.createElement("label");
-        quantityLabel.htmlFor = `cart-quantity-${product.id}`;
-        quantityLabel.textContent = "Weight";
+        const quantityLabel = document.createElement("p");
+        quantityLabel.className = "cart-quantity-label";
+        quantityLabel.textContent = `Weight per item: ${formatWeight(product.unitWeightGrams)}`;
 
-        const quantitySelect = document.createElement("select");
-        quantitySelect.id = `cart-quantity-${product.id}`;
-        quantitySelect.className = "cart-quantity";
-        quantitySelect.setAttribute("aria-label", `Weight for ${product.name}`);
+        const quantityControls = document.createElement("div");
+        quantityControls.className = "cart-quantity-controls";
+        quantityControls.setAttribute("aria-label", `Quantity for ${product.name}`);
 
-        const options = weightOptions.slice();
-        if (!options.some(function (option) {
-            return option.grams === product.quantityGrams;
-        })) {
-            options.push({
-                grams: product.quantityGrams,
-                label: formatWeight(product.quantityGrams)
-            });
-        }
+        const decreaseButton = document.createElement("button");
+        decreaseButton.type = "button";
+        decreaseButton.className = "cart-quantity-decrease";
+        decreaseButton.textContent = "−";
+        decreaseButton.setAttribute("aria-label", `Decrease ${product.name} quantity`);
+        decreaseButton.disabled = product.quantity <= 1;
 
-        options.sort(function (first, second) {
-            return first.grams - second.grams;
-        });
+        const quantity = document.createElement("span");
+        quantity.className = "cart-quantity";
+        quantity.setAttribute("aria-live", "polite");
+        quantity.textContent = product.quantity;
 
-        options.forEach(function (optionDetails) {
-            const option = document.createElement("option");
-            option.value = optionDetails.grams;
-            option.textContent = optionDetails.label;
-            option.selected = optionDetails.grams === product.quantityGrams;
-            quantitySelect.appendChild(option);
-        });
+        const increaseButton = document.createElement("button");
+        increaseButton.type = "button";
+        increaseButton.className = "cart-quantity-increase";
+        increaseButton.textContent = "+";
+        increaseButton.setAttribute("aria-label", `Increase ${product.name} quantity`);
+
+        quantityControls.append(decreaseButton, quantity, increaseButton);
 
         const lineTotal = document.createElement("p");
         lineTotal.className = "cart-item-total";
@@ -208,7 +206,7 @@ function renderCart() {
         removeButton.className = "remove-from-cart";
         removeButton.textContent = "Remove";
 
-        details.append(name, unitPrice, quantityLabel, quantitySelect, lineTotal, removeButton);
+        details.append(name, unitPrice, quantityLabel, quantityControls, lineTotal, removeButton);
         item.append(image, details);
         cartItems.appendChild(item);
     });
@@ -216,24 +214,29 @@ function renderCart() {
     cartTotal.textContent = `Total: ${formatPrice(total)}`;
 }
 
-cartItems.addEventListener("change", function (event) {
-    if (!event.target.matches(".cart-quantity")) {
+cartItems.addEventListener("click", function (event) {
+    const quantityButton = event.target.closest(".cart-quantity-decrease, .cart-quantity-increase");
+    if (quantityButton) {
+        const cartItemId = quantityButton.closest(".cart-item").dataset.cartItemId;
+        const product = cartStorage.getItems().find(function (item) {
+            return item.cartItemId === cartItemId;
+        });
+        const adjustment = quantityButton.classList.contains("cart-quantity-increase") ? 1 : -1;
+
+        if (product && product.quantity + adjustment >= 1) {
+            cartStorage.updateQuantity(cartItemId, product.quantity + adjustment);
+            orderMessage.textContent = "";
+        }
         return;
     }
 
-    const productId = Number(event.target.closest(".cart-item").dataset.productId);
-    cartStorage.updateQuantity(productId, Number(event.target.value));
-    orderMessage.textContent = "";
-});
-
-cartItems.addEventListener("click", function (event) {
     const removeButton = event.target.closest(".remove-from-cart");
     if (!removeButton) {
         return;
     }
 
-    const productId = Number(removeButton.closest(".cart-item").dataset.productId);
-    cartStorage.removeProduct(productId);
+    const cartItemId = removeButton.closest(".cart-item").dataset.cartItemId;
+    cartStorage.removeProduct(cartItemId);
     orderMessage.textContent = "";
 });
 

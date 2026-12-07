@@ -12,7 +12,20 @@ const cartStorage = (function () {
             if (!Array.isArray(items)) {
                 throw new TypeError("The saved cart must be a list of products.");
             }
-            return items;
+            return items.map(function (item) {
+                const unitWeightGrams = Number.isInteger(item.unitWeightGrams) && item.unitWeightGrams > 0
+                    ? item.unitWeightGrams
+                    : item.quantityGrams;
+                const quantity = Number.isInteger(item.quantity) && item.quantity > 0
+                    ? item.quantity
+                    : 1;
+                return Object.assign({}, item, {
+                    unitWeightGrams: unitWeightGrams,
+                    quantity: quantity,
+                    quantityGrams: unitWeightGrams * quantity,
+                    cartItemId: `${item.id}:${unitWeightGrams}`
+                });
+            });
         } catch (error) {
             localStorage.removeItem(storageKey);
             return [];
@@ -31,44 +44,49 @@ const cartStorage = (function () {
 
         const items = getItems();
         const existingItem = items.find(function (item) {
-            return item.id === product.id;
+            return item.id === product.id && item.unitWeightGrams === quantityGrams;
         });
 
         if (existingItem) {
-            existingItem.quantityGrams += quantityGrams;
+            existingItem.quantity += 1;
+            existingItem.quantityGrams = existingItem.unitWeightGrams * existingItem.quantity;
         } else {
             items.push({
                 id: product.id,
                 name: product.name,
                 price: product.price,
                 image: product.image,
-                quantityGrams: quantityGrams
+                unitWeightGrams: quantityGrams,
+                quantity: 1,
+                quantityGrams: quantityGrams,
+                cartItemId: `${product.id}:${quantityGrams}`
             });
         }
 
         saveItems(items);
     }
 
-    function updateQuantity(productId, quantityGrams) {
-        if (!Number.isInteger(quantityGrams) || quantityGrams <= 0) {
-            throw new TypeError("Product weight must be a positive number of grams.");
+    function updateQuantity(cartItemId, quantity) {
+        if (!Number.isInteger(quantity) || quantity <= 0) {
+            throw new TypeError("Product quantity must be a positive whole number.");
         }
 
         const items = getItems();
         const item = items.find(function (product) {
-            return product.id === productId;
+            return product.cartItemId === cartItemId;
         });
         if (!item) {
             throw new Error("Cannot update a product that is not in the cart.");
         }
 
-        item.quantityGrams = quantityGrams;
+        item.quantity = quantity;
+        item.quantityGrams = item.unitWeightGrams * quantity;
         saveItems(items);
     }
 
-    function removeProduct(productId) {
+    function removeProduct(cartItemId) {
         saveItems(getItems().filter(function (item) {
-            return item.id !== productId;
+            return item.cartItemId !== cartItemId;
         }));
     }
 

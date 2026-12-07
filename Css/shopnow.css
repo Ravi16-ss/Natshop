@@ -61,9 +61,9 @@ body{
     align-items: center;
 }
 
-.home-link{
+.home-link,
+.orders-link{
     display: inline-block;
-    margin-left: auto;
     border-radius: 24px;
     padding: 11px 18px;
     background: #e8f7ed;
@@ -74,7 +74,12 @@ body{
     transition: background 0.3s ease, color 0.3s ease;
 }
 
-.home-link:hover{
+.home-link{
+    margin-left: auto;
+}
+
+.home-link:hover,
+.orders-link:hover{
     background: #087346;
     color: #fff;
 }
