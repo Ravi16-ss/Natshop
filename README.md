@@ -11,8 +11,9 @@ into Vercel and use these project settings:
 - Output directory: leave empty
 - Install command: leave empty
 
-The `vercel.json` rewrite serves `html/Home.html` at the site root. The other
-pages and their assets remain available at their existing paths.
+The root `index.html` and `vercel.json` rewrite both direct the site root to
+`html/Home.html`. The other pages and their assets remain available at their
+existing paths.
 
 The site uses browser storage for accounts, cart, addresses, and orders. That
 data stays in the visitor's browser and does not sync across devices. The
