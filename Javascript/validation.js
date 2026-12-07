@@ -28,39 +28,15 @@ form.addEventListener("submit", async function (event) {
     submitButton.disabled = true;
 
     try {
-        const apiOrigin = window.location.port === "3000"
-            ? window.location.origin
-            : "http://127.0.0.1:3000";
-        const apiPath = isSignup ? "/api/register" : "/api/login";
-        const response = await fetch(`${apiOrigin}${apiPath}`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                name: isSignup ? firstnameInput.value.trim() : undefined,
-                email: emailInput.value.trim(),
-                password: passwordInput.value
-            })
-        });
-        const contentType = response.headers.get("content-type") || "";
-        if (!contentType.includes("application/json")) {
-            throw new Error("The account service is unavailable. Start the app with npm start and try again.");
+        if (isSignup) {
+            await accountStorage.createAccount(firstnameInput.value, emailInput.value, passwordInput.value);
+            window.location.href = "login.html?registered=1";
+        } else {
+            await accountStorage.login(emailInput.value, passwordInput.value);
+            window.location.href = "Home.html";
         }
-
-        let result;
-        try {
-            result = await response.json();
-        } catch (error) {
-            throw new Error("The account service returned an invalid response. Restart the app with npm start and try again.");
-        }
-        if (!response.ok) {
-            throw new Error(result.error || "Unable to process your account. Please try again.");
-        }
-
-        window.location.href = isSignup ? "login.html?registered=1" : "Home.html";
     } catch (error) {
-        errorMessage.textContent = error.name === "TypeError"
-            ? "Cannot connect to the account service. Start the app with npm start and try again."
-            : error.message || "Unable to process your account. Please try again.";
+        errorMessage.textContent = error.message || "Unable to process your account. Please try again.";
         submitButton.disabled = false;
     }
 });
