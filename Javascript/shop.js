@@ -391,6 +391,8 @@ const productGrid = document.querySelector(".grid-container");
 const searchInput = document.querySelector("#search");
 const categoryButtons = document.querySelectorAll(".btn button");
 const cartCount = document.querySelector("#cart-count");
+const cartLink = document.querySelector("#cart-link");
+const shopMessage = document.querySelector("#shop-message");
 const quantityOptions = [
     { grams: 250, label: "250 g" },
     { grams: 500, label: "500 g" },
@@ -479,17 +481,39 @@ function renderProducts() {
         addButton.type = "button";
         addButton.className = "add-to-cart";
         addButton.dataset.productId = product.id;
-        addButton.textContent = "Add to Cart";
+        addButton.setAttribute("aria-label", `Add ${product.name} to cart`);
+        addButton.title = `Add ${product.name} to cart`;
 
-        card.append(image, name, description, category, price, quantityLabel, quantitySelect, addButton);
+        const cartIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        cartIcon.setAttribute("viewBox", "0 0 24 24");
+        cartIcon.setAttribute("aria-hidden", "true");
+        cartIcon.setAttribute("focusable", "false");
+        const cartPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        cartPath.setAttribute("d", "M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2zM7.16 14h9.45c.75 0 1.41-.41 1.75-1.03L22 5H5.21L4.27 3H1v2h2l3.6 7.59-1.35 2.45C4.52 16.37 5.48 18 7 18h12v-2H7l1.1-2z");
+        cartIcon.appendChild(cartPath);
+        addButton.appendChild(cartIcon);
+
+        const buyButton = document.createElement("button");
+        buyButton.type = "button";
+        buyButton.className = "buy-product";
+        buyButton.dataset.productId = product.id;
+        buyButton.textContent = "Buy Now";
+
+        const productActions = document.createElement("div");
+        productActions.className = "product-actions";
+        productActions.append(addButton, buyButton);
+
+        card.append(image, name, description, category, price, quantityLabel, quantitySelect, productActions);
         productGrid.appendChild(card);
     });
 }
 
 function updateCartCount() {
-    cartCount.textContent = cartStorage.getItems().reduce(function (count, item) {
-        return count + item.quantity;
+    const count = cartStorage.getItems().reduce(function (total, item) {
+        return total + item.quantity;
     }, 0);
+    cartCount.textContent = count;
+    cartLink.setAttribute("aria-label", `Cart, ${count} ${count === 1 ? "item" : "items"}`);
 }
 
 searchInput.addEventListener("input", renderProducts);
@@ -506,21 +530,47 @@ categoryButtons.forEach(function (button) {
 
 productGrid.addEventListener("click", function (event) {
     const addButton = event.target.closest(".add-to-cart");
-    if (!addButton) {
+    const buyButton = event.target.closest(".buy-product");
+    if (!addButton && !buyButton) {
         return;
     }
 
-    const productId = Number(addButton.dataset.productId);
+    const actionButton = addButton || buyButton;
+    const productId = Number(actionButton.dataset.productId);
     const product = products.find(function (item) {
         return item.id === productId;
     });
-    const quantityGrams = Number(addButton.parentElement.querySelector(".product-quantity").value);
-    cartStorage.addProduct(product, quantityGrams);
-    updateCartCount();
-    addButton.textContent = "Added!";
-    window.setTimeout(function () {
-        addButton.textContent = "Add to Cart";
-    }, 1000);
+    const quantityGrams = Number(actionButton.closest(".product-card").querySelector(".product-quantity").value);
+
+    if (addButton) {
+        cartStorage.addProduct(product, quantityGrams);
+        updateCartCount();
+        addButton.setAttribute("aria-label", `${product.name} added to cart`);
+        addButton.title = "Added to cart";
+        window.setTimeout(function () {
+            addButton.setAttribute("aria-label", `Add ${product.name} to cart`);
+            addButton.title = `Add ${product.name} to cart`;
+        }, 1000);
+        return;
+    }
+
+    const checkoutItem = {
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        image: product.image,
+        unitWeightGrams: quantityGrams,
+        quantity: 1,
+        quantityGrams: quantityGrams,
+        cartItemId: `${product.id}:${quantityGrams}`
+    };
+    try {
+        sessionStorage.setItem("natshop-checkout-item", JSON.stringify(checkoutItem));
+    } catch (error) {
+        shopMessage.textContent = "Unable to start checkout. Please try again.";
+        return;
+    }
+    window.location.href = "checkout.html";
 });
 
 window.addEventListener("cartchange", updateCartCount);

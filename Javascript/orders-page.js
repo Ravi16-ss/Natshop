@@ -20,6 +20,16 @@ function formatWeight(grams) {
         : `${grams} g`;
 }
 
+function formatDeliveryDate(dateString) {
+    const parts = dateString.split("-").map(Number);
+    return new Date(parts[0], parts[1] - 1, parts[2]).toLocaleDateString(undefined, {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+    });
+}
+
 function getOrders() {
     try {
         const orders = JSON.parse(localStorage.getItem(ordersStorageKey) || "[]");
@@ -123,6 +133,14 @@ function renderOrders() {
         const address = document.createElement("p");
         address.textContent = `Delivery address: ${order.address}`;
 
+        if (typeof order.estimatedDelivery === "string") {
+            const delivery = document.createElement("p");
+            delivery.textContent = `Estimated delivery: ${formatDeliveryDate(order.estimatedDelivery)}`;
+            card.append(heading, itemList, total, address, delivery);
+        } else {
+            card.append(heading, itemList, total, address);
+        }
+
         const trackButton = document.createElement("button");
         trackButton.type = "button";
         trackButton.className = "track-order-button";
@@ -135,7 +153,7 @@ function renderOrders() {
         trackingDetails.setAttribute("aria-label", `Tracking details for order ${order.id}`);
         renderTracking(order, trackingDetails);
 
-        card.append(heading, itemList, total, address, trackButton, trackingDetails);
+        card.append(trackButton, trackingDetails);
         ordersList.appendChild(card);
     });
 }

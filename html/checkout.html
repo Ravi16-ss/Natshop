@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - NatShop</title>
+    <link rel="stylesheet" href="../Css/checkout.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../Javascript/cart-storage.js" defer></script>
+    <script src="../Javascript/address-storage.js" defer></script>
+    <script src="../Javascript/checkout.js" defer></script>
+</head>
+<body>
+    <main class="checkout-page">
+        <header class="checkout-header">
+            <a href="shopnow.html">← Continue Shopping</a>
+            <h1>Checkout</h1>
+            <a href="orders.html">My Orders</a>
+        </header>
+
+        <section class="checkout-card" aria-labelledby="delivery-heading">
+            <h2 id="delivery-heading">Delivery address</h2>
+            <label for="delivery-address-select">Choose a saved address</label>
+            <select id="delivery-address-select"></select>
+            <button type="button" id="edit-address-button" class="secondary-button">Change address</button>
+            <form id="change-address-form" class="change-address-form" hidden>
+                <label for="changed-address">Update this delivery address</label>
+                <textarea id="changed-address" required></textarea>
+                <p id="address-message" class="checkout-status" role="status" aria-live="polite"></p>
+                <div class="address-form-actions">
+                    <button type="button" id="cancel-address-change" class="secondary-button">Cancel</button>
+                    <button type="submit" class="checkout-button">Save changes</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="checkout-product" class="checkout-card" aria-labelledby="product-heading">
+            <h2 id="product-heading">Product details</h2>
+            <div id="checkout-items" class="checkout-items"></div>
+            <p id="checkout-order-total" class="checkout-order-total"></p>
+            <p id="delivery-estimate" class="delivery-estimate"></p>
+            <p id="checkout-status" class="checkout-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <button type="button" id="confirm-checkout" class="checkout-button">Confirm</button>
+
+        <section id="payment-options" class="checkout-card" aria-labelledby="payment-heading" hidden>
+            <h2 id="payment-heading">Choose a payment method</h2>
+            <label class="payment-choice"><input type="radio" name="payment-method" value="UPI"> UPI</label>
+            <label class="payment-choice"><input type="radio" name="payment-method" value="Net Banking"> Net Banking</label>
+            <button type="button" id="place-order" class="checkout-button">Pay and place order</button>
+        </section>
+
+        <section id="checkout-success" class="checkout-card checkout-success" aria-live="polite" hidden></section>
+    </main>
+</body>
+</html>

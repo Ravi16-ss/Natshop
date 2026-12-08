@@ -1,0 +1,253 @@
+*{
+    box-sizing: border-box;
+}
+
+body{
+    min-height: 100vh;
+    margin: 0;
+    background: linear-gradient(110deg, #e1f0e8 0%, #f5f0e2 100%);
+    color: #202522;
+    font-family: "Poppins", sans-serif;
+}
+
+.checkout-page{
+    width: min(100% - 2rem, 900px);
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+.checkout-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.checkout-header h1,
+.checkout-card h2{
+    color: #075b38;
+}
+
+.checkout-header h1{
+    font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.checkout-header a,
+.checkout-success a{
+    color: #075b38;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.checkout-card{
+    margin-bottom: 1rem;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    background: #fff;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 8%);
+}
+
+.checkout-card h2{
+    margin: 0 0 0.75rem;
+    font-size: 1.2rem;
+}
+
+#delivery-address-select{
+    width: 100%;
+    min-height: 44px;
+    margin-top: 0.5rem;
+    border: 1px solid #c6dfd0;
+    border-radius: 0.65rem;
+    padding: 0.6rem 0.75rem;
+    background: #fff;
+    font: inherit;
+}
+
+.secondary-button{
+    margin-top: 0.75rem;
+    border: 1px solid #c6dfd0;
+    border-radius: 0.65rem;
+    padding: 0.65rem 1rem;
+    background: #f1f8f3;
+    color: #075b38;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+}
+
+.change-address-form{
+    margin-top: 1rem;
+}
+
+.change-address-form label{
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+#changed-address{
+    width: 100%;
+    min-height: 100px;
+    border: 1px solid #c6dfd0;
+    border-radius: 0.65rem;
+    padding: 0.75rem;
+    font: inherit;
+}
+
+.address-form-actions{
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.checkout-product-details{
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    align-items: center;
+    gap: 1rem;
+}
+
+.checkout-product-entry + .checkout-product-entry{
+    margin-top: 1rem;
+    border-top: 1px solid #e4eee8;
+    padding-top: 1rem;
+}
+
+.checkout-product-details img{
+    width: 120px;
+    height: 110px;
+    border-radius: 0.75rem;
+    object-fit: cover;
+}
+
+.checkout-product-details h3,
+.checkout-product-details p{
+    margin: 0.25rem 0;
+}
+
+.checkout-product-details h3{
+    color: #075b38;
+}
+
+.quantity-controls{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0.5rem 0;
+}
+
+.quantity-controls button{
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid #c6dfd0;
+    border-radius: 0.5rem;
+    background: #f1f8f3;
+    color: #075b38;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+}
+
+.quantity-controls button:disabled{
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.product-quantity{
+    min-width: 2rem;
+    text-align: center;
+    font-weight: 600;
+}
+
+.delivery-estimate{
+    margin: 1rem 0 0;
+    color: #075b38;
+    font-weight: 600;
+}
+
+.checkout-order-total{
+    margin: 1rem 0 0;
+    border-top: 1px solid #e4eee8;
+    padding-top: 0.75rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.checkout-order-items{
+    display: grid;
+    gap: 0.35rem;
+    padding-left: 1.25rem;
+}
+
+.checkout-button{
+    border: 0;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    background: #087346;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+}
+
+.checkout-button:hover:not(:disabled){
+    background: #075b38;
+}
+
+.checkout-button:disabled{
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.payment-choice{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0.5rem 1rem 0.5rem 0;
+}
+
+.payment-options .checkout-button{
+    display: block;
+    margin-top: 0.75rem;
+}
+
+.checkout-status{
+    margin-bottom: 0;
+    color: #a52a2a;
+    font-weight: 600;
+}
+
+.checkout-success{
+    border-left: 5px solid #087346;
+    background: #f1f8f3;
+    overflow-wrap: anywhere;
+}
+
+.checkout-success p{
+    margin: 0.5rem 0;
+}
+
+.checkout-success h2{
+    margin-bottom: 0.5rem;
+}
+
+@media (max-width: 560px){
+    .checkout-header{
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .checkout-card{
+        padding: 1rem;
+    }
+
+    .checkout-product-details{
+        grid-template-columns: 80px 1fr;
+    }
+
+    .checkout-product-details img{
+        width: 80px;
+        height: 80px;
+    }
+}

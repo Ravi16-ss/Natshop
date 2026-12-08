@@ -81,38 +81,70 @@ const deliveryAddressStorage = (function () {
         refreshAddressSelect();
     }
 
+    function changeSelectedAddress(address) {
+        const cleanedAddress = address.trim();
+        if (!cleanedAddress) {
+            throw new Error("Enter an address before saving.");
+        }
+
+        const addresses = getAddresses();
+        const selectedAddress = getSelectedAddress();
+        const existingAddress = addresses.find(function (savedAddress) {
+            return savedAddress.toLowerCase() === cleanedAddress.toLowerCase();
+        });
+        const replacementAddress = existingAddress || cleanedAddress;
+        const updatedAddresses = [];
+
+        addresses.forEach(function (savedAddress) {
+            const updatedAddress = savedAddress === selectedAddress ? replacementAddress : savedAddress;
+            if (!updatedAddresses.some(function (addressItem) {
+                return addressItem.toLowerCase() === updatedAddress.toLowerCase();
+            })) {
+                updatedAddresses.push(updatedAddress);
+            }
+        });
+
+        localStorage.setItem(addressesKey, JSON.stringify(updatedAddresses));
+        localStorage.setItem(selectedAddressKey, replacementAddress);
+        window.dispatchEvent(new Event("addresschange"));
+        refreshAddressSelect();
+    }
+
     if (addressSelect) {
         refreshAddressSelect();
         addressSelect.addEventListener("change", function () {
             selectAddress(addressSelect.value);
         });
 
-        addAddressButton.addEventListener("click", function () {
-            addressStatus.textContent = "";
-            newAddressInput.value = "";
-            addressDialog.showModal();
-            newAddressInput.focus();
-        });
+        if (addAddressButton && addressDialog && addressForm && newAddressInput && addressStatus && cancelAddressButton) {
+            addAddressButton.addEventListener("click", function () {
+                addressStatus.textContent = "";
+                newAddressInput.value = "";
+                addressDialog.showModal();
+                newAddressInput.focus();
+            });
 
-        cancelAddressButton.addEventListener("click", function () {
-            addressDialog.close();
-        });
-
-        addressForm.addEventListener("submit", function (event) {
-            event.preventDefault();
-            try {
-                saveAddress(newAddressInput.value);
+            cancelAddressButton.addEventListener("click", function () {
                 addressDialog.close();
-            } catch (error) {
-                addressStatus.textContent = error.message;
-            }
-        });
+            });
+
+            addressForm.addEventListener("submit", function (event) {
+                event.preventDefault();
+                try {
+                    saveAddress(newAddressInput.value);
+                    addressDialog.close();
+                } catch (error) {
+                    addressStatus.textContent = error.message;
+                }
+            });
+        }
 
         window.addEventListener("storage", refreshAddressSelect);
     }
 
     return {
         getSelectedAddress: getSelectedAddress,
-        getAddresses: getAddresses
+        getAddresses: getAddresses,
+        changeSelectedAddress: changeSelectedAddress
     };
 })();

@@ -4,7 +4,6 @@ const cartTotal = document.querySelector("#cart-total");
 const emptyCartMessage = document.querySelector("#empty-cart-message");
 const orderMessage = document.querySelector("#order-message");
 const buyButton = document.querySelector("#buy-now");
-const orderConfirmation = document.querySelector("#order-confirmation");
 const trackOrderForm = document.querySelector("#track-order-form");
 const trackOrderId = document.querySelector("#track-order-id");
 const trackingResult = document.querySelector("#tracking-result");
@@ -92,50 +91,6 @@ function renderOrder(order) {
 
     card.append(heading, status, steps, date, address, total);
     trackingResult.appendChild(card);
-}
-
-function renderOrderConfirmation(order) {
-    orderConfirmation.replaceChildren();
-
-    const heading = document.createElement("h2");
-    heading.textContent = "Order placed successfully!";
-
-    const orderId = document.createElement("p");
-    orderId.className = "confirmation-order-id";
-    orderId.textContent = `Order ID: ${order.id}`;
-
-    const itemHeading = document.createElement("h3");
-    itemHeading.textContent = "Items in your order";
-
-    const itemList = document.createElement("ul");
-    itemList.className = "confirmation-items";
-    order.items.forEach(function (product) {
-        const item = document.createElement("li");
-        const quantity = product.quantity
-            ? `${formatWeight(product.unitWeightGrams)} × ${product.quantity}`
-            : formatWeight(product.quantityGrams);
-        const subtotal = product.price * product.quantityGrams / 1000;
-        item.textContent = `${product.name} — ${quantity} — ${formatPrice(subtotal)}`;
-        itemList.appendChild(item);
-    });
-
-    const total = document.createElement("p");
-    total.className = "confirmation-total";
-    total.textContent = `Total: ${formatPrice(order.total)}`;
-
-    const address = document.createElement("p");
-    address.textContent = `Delivery address: ${order.address}`;
-
-    const placed = document.createElement("p");
-    placed.textContent = `Placed: ${new Date(order.createdAt).toLocaleString()}`;
-
-    const viewOrders = document.createElement("a");
-    viewOrders.className = "view-orders-link";
-    viewOrders.href = "orders.html";
-    viewOrders.textContent = "View all orders";
-
-    orderConfirmation.append(heading, orderId, itemHeading, itemList, total, address, placed, viewOrders);
-    orderConfirmation.hidden = false;
 }
 
 function renderCart() {
@@ -247,32 +202,17 @@ buyButton.addEventListener("click", function () {
         return;
     }
 
-    const total = items.reduce(function (sum, product) {
-        return sum + product.price * product.quantityGrams / 1000;
-    }, 0);
-    const order = {
-        id: `NS-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`,
-        createdAt: new Date().toISOString(),
-        status: "placed",
-        address: deliveryAddressStorage.getSelectedAddress(),
-        total: total,
-        items: items
-    };
-
     try {
-        const orders = getOrders();
-        orders.unshift(order);
-        localStorage.setItem(ordersStorageKey, JSON.stringify(orders));
+        sessionStorage.setItem("natshop-checkout-item", JSON.stringify({
+            source: "cart",
+            items: items
+        }));
     } catch (error) {
-        orderMessage.textContent = error.message || "Unable to save your order. Please try again.";
+        orderMessage.textContent = "Unable to start checkout. Please try again.";
         return;
     }
 
-    cartStorage.clear();
-    trackOrderId.value = order.id;
-    renderOrderConfirmation(order);
-    renderOrder(order);
-    orderMessage.textContent = `Order placed successfully! Your order ID is ${order.id}.`;
+    window.location.href = "checkout.html";
 });
 
 trackOrderForm.addEventListener("submit", function (event) {
